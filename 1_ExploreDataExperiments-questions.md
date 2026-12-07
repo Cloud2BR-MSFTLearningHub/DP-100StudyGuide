@@ -45,6 +45,10 @@
 >
 > **Data Asset Types:**
 
+`FileDataset` and `TabularDataset` are SDK v1 concepts; SDK v1 support ended
+June 30, 2026. For new work use SDK v2 data assets, such as `uri_file`,
+`uri_folder`, and `mltable`. See [Microsoft's migration guidance](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-migrate-from-v1).
+
 | Asset Type | Use Case | Best For |
 |------------|----------|----------|
 | **FileDataset** | Raw files, images, documents | Unstructured data, computer vision tasks |
@@ -114,8 +118,8 @@
 
 - [ ] **TabularDataset** ❌: `Incorrect. TabularDataset is for structured, row-column data.`
 - [ ] **mltable** ❌: `Incorrect. mltable is primarily for structured data with schema.`
-- [ ] **FileDataset** ✅: `Correct. FileDataset is designed for working with raw files like images.`
-- [ ] **uri_folder** ❌: `Incorrect. While possible, FileDataset provides better functionality for file collections.`
+- [ ] **FileDataset**: `A historical SDK v1 option for raw files.`
+- [ ] **uri_folder** ✅: `Use this SDK v2 data type for a folder of files.`
 
 ## Q2: MLflow Logging Functions
 
@@ -147,11 +151,11 @@
 
 ## Q5: Data Asset Paths
 
-> Which path format should you use to reference a file in Azure Data Lake Storage Gen2?
+> Which path formats can reference a file in Azure Data Lake Storage Gen2? (Select all that apply)
 
 - [ ] **`wasbs://account.blob.core.windows.net/container/file`** ❌: `Incorrect. This format is for Azure Blob Storage.`
 - [ ] **`abfss://filesystem@account.dfs.core.windows.net/folder/file`** ✅: `Correct. This is the correct format for Azure Data Lake Storage Gen2.`
-- [ ] **`azureml://datastores/name/paths/file`** ❌: `Incorrect. This format is for registered datastores.`
+- [ ] **`azureml://datastores/name/paths/file`** ✅: `A registered datastore referencing ADLS Gen2 is another valid option.`
 - [ ] **`./data/file.csv`** ❌: `Incorrect. This format is for local files.`
 
 ## Q6: AutoML Data Guardrails
@@ -200,6 +204,12 @@
 - [ ] **max_trials=15, timeout_minutes=50** ❌: `Incorrect. This reverses the intended limits.`
 
 ## Code Examples
+
+These historical snippets are incomplete illustrations, not validated
+end-to-end scripts. Use the current
+[SDK v2 training examples](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-train-model)
+and [AutoML guidance](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-configure-auto-train)
+for working configurations; review prerequisites and costs before submission.
 
 ### Creating and Logging to an Experiment
 

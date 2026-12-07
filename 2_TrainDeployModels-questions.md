@@ -51,8 +51,8 @@
 |--------|-------------|-----------------|----------|
 | **Grid Sampling** | Tries every combination | Discrete only | Small search space, exhaustive search |
 | **Random Sampling** | Randomly selects values | Discrete & Continuous | Good balance of coverage and efficiency |
-| **Sobol Sampling** | Quasi-random with better coverage | Continuous only | Large search spaces, reproducible results |
-| **Bayesian Sampling** | Uses previous results to guide selection | Continuous | Expensive training, iterative improvement |
+| **Sobol sampling rule** | Quasi-random rule for random sampling | Check supported distributions | Coverage of suitable search spaces |
+| **Bayesian Sampling** | Uses previous results to guide selection | Supported discrete and continuous distributions | Expensive training, iterative improvement |
 
 > **Tip**
 >
@@ -193,11 +193,11 @@
 
 ## Q9: Deployment Configuration
 
-> What information is required to deploy a model to a managed online endpoint? (Select all that apply)
+> What information is needed for a custom-code managed online deployment? (Select all that apply)
 
 - [ ] **Model assets** ✅: `Correct. The trained model files are required.`
-- [ ] **Scoring script** ✅: `Correct. The script that loads the model and performs inference.`
-- [ ] **Environment** ✅: `Correct. The runtime environment with necessary packages.`
+- [ ] **Scoring script** ✅: `Used for custom scoring; no-code MLflow deployments can supply a generated script.`
+- [ ] **Environment** ✅: `Used for this custom-code deployment; no-code MLflow deployments can supply an environment.`
 - [ ] **Compute configuration** ✅: `Correct. VM size and instance count for the deployment.`
 
 ## Q10: Batch Scoring Configuration
@@ -210,6 +210,13 @@
 - [ ] **output_action** ❌: `Incorrect. This controls output format, not parallelization.`
 
 ## Code Examples
+
+These historical snippets are incomplete and have not been validated as
+deployable scripts. Consult Microsoft's current
+[sweep](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters),
+[online deployment](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-deploy-online-endpoints),
+and [batch deployment](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-use-batch-endpoint)
+guidance. Deployments incur charges and require appropriate access and cleanup.
 
 ### Hyperparameter Tuning with Sweep Job
 

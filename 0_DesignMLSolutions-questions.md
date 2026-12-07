@@ -45,14 +45,16 @@
 >
 > **Azure Machine Learning Workspace Architecture:**
 
-When a workspace is provisioned, Azure automatically creates supporting resources:
+Workspace creation can create supporting resources or use suitable existing
+ones. The current default creation flow also creates a container registry;
+see [workspace management](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-workspace).
 
 | Component | Purpose |
 |-----------|---------|
 | **Azure Storage Account** | Store files, notebooks, job metadata, and models |
 | **Azure Key Vault** | Securely manage authentication keys and credentials |
 | **Application Insights** | Monitor predictive services and track performance |
-| **Azure Container Registry** | Store Docker images for ML environments (created when needed) |
+| **Azure Container Registry** | Store Docker images for ML environments |
 
 > **Tip**
 >
@@ -73,8 +75,8 @@ When a workspace is provisioned, Azure automatically creates supporting resource
 |------|-------------|----------|
 | **Owner** | Full access to all resources, can grant access to others | Workspace administrators |
 | **Contributor** | Full access to all resources, cannot grant access | Senior data scientists |
-| **Reader** | View-only access, cannot make changes | Stakeholders, auditors |
-| **AzureML Data Scientist** | All actions except compute management and workspace settings | Standard data scientists |
+| **Reader** | Read-only workspace access, including datastore credentials | Assess credential exposure before assignment |
+| **AzureML Data Scientist** | Workspace actions except creating or deleting compute and modifying the workspace | Standard data scientists |
 | **AzureML Compute Operator** | Create, change, and manage compute resources | MLOps engineers |
 
 > **Tip**
@@ -108,7 +110,7 @@ When a workspace is provisioned, Azure automatically creates supporting resource
 |-----------|-------------|----------------|
 | **size** | VM type (CPU/GPU, memory, storage) | Match compute needs to workload |
 | **max_instances** | Maximum number of nodes for scaling | Balance performance vs cost |
-| **tier** | Priority level (Dedicated vs Low Priority) | Low Priority = 80% cost savings but no availability guarantee |
+| **tier** | Priority level (Dedicated vs Low Priority) | Low-priority capacity can be interrupted; savings vary by VM and region |
 
 ## Q1: Azure Machine Learning Workspace Components
 
@@ -116,7 +118,7 @@ When a workspace is provisioned, Azure automatically creates supporting resource
 
 - [ ] **Azure Storage Account only** ❌: `Incorrect. Multiple resources are created automatically.`
 - [ ] **Azure Key Vault and Application Insights only** ❌: `Incorrect. Additional resources are also created.`
-- [ ] **Azure Storage Account, Azure Key Vault, Application Insights, and Azure Container Registry** ✅: `Correct. These four resources are automatically provisioned to support the workspace.`
+- [ ] **Azure Storage Account, Azure Key Vault, Application Insights, and Azure Container Registry** ✅: `These are associated resources in the default creation flow; existing suitable resources can also be supplied.`
 - [ ] **Only the workspace resource itself** ❌: `Incorrect. Supporting resources are automatically created.`
 
 ## Q2: Workspace Creation Methods
@@ -134,7 +136,7 @@ When a workspace is provisioned, Azure automatically creates supporting resource
 
 - [ ] **Owner** ❌: `Incorrect. Owner has full access including compute management.`
 - [ ] **Contributor** ❌: `Incorrect. Contributor can manage compute resources.`
-- [ ] **AzureML Data Scientist** ✅: `Correct. This role allows all workspace actions except compute management and workspace settings.`
+- [ ] **AzureML Data Scientist** ✅: `Correct. This role excludes creating or deleting compute and modifying the workspace; review effective permissions at all scopes.`
 - [ ] **AzureML Compute Operator** ❌: `Incorrect. This role is specifically for compute management.`
 
 ## Q4: Compute Instance vs Compute Cluster
@@ -179,7 +181,7 @@ When a workspace is provisioned, Azure automatically creates supporting resource
 
 - [ ] **size** ❌: `Incorrect. Size affects performance and cost but not availability guarantees.`
 - [ ] **max_instances** ❌: `Incorrect. This controls scaling but not availability guarantees.`
-- [ ] **tier** ✅: `Correct. Setting tier to 'LowPriority' reduces costs by ~80% but provides no availability guarantee.`
+- [ ] **tier** ✅: `Correct. LowPriority can reduce cost but capacity can be interrupted; actual savings vary.`
 - [ ] **location** ❌: `Incorrect. Location affects latency and compliance but not the cost/availability trade-off.`
 
 ## Q9: Environment Management
@@ -201,6 +203,11 @@ When a workspace is provisioned, Azure automatically creates supporting resource
 - [ ] **resource_group, workspace_name, region** ❌: `Incorrect. Subscription_id is required instead of region.`
 
 ## Code Examples
+
+These historical snippets are illustrative, not tested deployment scripts.
+Resource creation can incur charges. Follow the current
+[workspace SDK guide](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-workspace)
+and verify permissions, networking, prerequisites, and cleanup before use.
 
 ### Creating a Workspace with Python SDK
 

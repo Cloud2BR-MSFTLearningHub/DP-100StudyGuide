@@ -7,6 +7,8 @@
 > The questions and answers provided in this study guide are for practice purposes only and are not official practice questions.
 > They were originally created for the retired DP-100 Microsoft certification exam.
 > For additional preparation materials and the most up-to-date information, please refer to the [official Microsoft documentation](https://learn.microsoft.com/en-us/training/paths/develop-ai-solutions-azure-openai/).
+> Azure AI Foundry is now Microsoft Foundry. Resource types, model availability,
+> APIs, and SDKs evolve; use the [current Foundry documentation](https://learn.microsoft.com/en-us/azure/foundry/).
 
 ## Topics Covered
 - Azure AI Foundry and Azure OpenAI integration
@@ -64,7 +66,7 @@
 
 | Metric | Description | Measures |
 |--------|-------------|----------|
-| **Groundedness** | Alignment with input source/database | Factual accuracy |
+| **Groundedness** | Alignment with supplied source material | Whether claims are supported by that material, not independent factual accuracy |
 | **Relevance** | Pertinence to the given input | Response appropriateness |
 | **Coherence** | Logical flow and readability | Text quality |
 | **Fluency** | Grammatical and linguistic accuracy | Language correctness |
@@ -90,7 +92,7 @@
 | **batch_size** | Training examples per update | Larger = more stable, needs more memory |
 | **learning_rate_multiplier** | Learning rate adjustment | Higher = faster learning, risk of overfitting |
 | **n_epochs** | Full cycles through training data | More = better learning, risk of overfitting |
-| **seed** | Reproducibility control | Same seed = reproducible results |
+| **seed** | Reproducibility control | Can improve repeatability; identical results are not guaranteed |
 
 > **Tip**
 >
@@ -117,7 +119,7 @@
 
 > You're building a generative AI chat application that requires OpenAI models and content safety features. Which resource type should you choose?
 
-- [ ] **Azure AI Services** ❌: `Incorrect. Azure AI Services doesn't include OpenAI models.`
+- [ ] **Azure AI Services**: `Resource capabilities and model availability depend on resource type and configuration; consult current documentation.`
 - [ ] **Azure AI Foundry** ✅: `Correct. Azure AI Foundry includes OpenAI models and content safety features specifically for generative AI applications.`
 - [ ] **Azure Machine Learning** ❌: `Incorrect. While possible, Azure AI Foundry is specifically designed for this use case.`
 - [ ] **Azure Cognitive Services** ❌: `Incorrect. This is the older name for Azure AI Services.`
@@ -204,6 +206,13 @@
 - [ ] **Switch to a larger model** ❌: `Incorrect. This increases costs without addressing the root issue.`
 
 ## Code Examples
+
+The following historical snippets are incomplete and have not been validated
+against current SDKs. In particular, `search_mode="hybrid"` does not create
+a hybrid query. Do not copy these snippets into an application or treat them as
+security controls. Use the current
+[hybrid search guide](https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview)
+and [Foundry documentation](https://learn.microsoft.com/en-us/azure/foundry/).
 
 ### Azure AI Foundry Project Connection
 
@@ -336,43 +345,11 @@ for metric, score in results.items():
 
 ### Responsible AI Assessment
 
-```python
-# Define potential harms assessment
-potential_harms = {
-    "bias": "Model may favor certain demographic groups",
-    "toxicity": "Model might generate offensive content",
-    "misinformation": "Model could generate false information"
-}
-
-# Implement safety measures
-safety_config = {
-    "content_filters": {
-        "hate": {"severity_threshold": "medium"},
-        "sexual": {"severity_threshold": "medium"},
-        "violence": {"severity_threshold": "medium"},
-        "self_harm": {"severity_threshold": "medium"}
-    },
-    "prompt_injection_detection": True,
-    "groundedness_detection": True
-}
-
-# Monitor and log safety metrics
-def safe_generate(prompt, model="gpt-4"):
-    try:
-        response = openai.chat.completions.create(
-            model=model,
-            messages=[{"role": "user", "content": prompt}],
-            **safety_config
-        )
-        
-        # Log safety metrics
-        log_safety_metrics(prompt, response)
-        
-        return response.choices[0].message.content
-    except Exception as e:
-        log_safety_violation(prompt, str(e))
-        return "I'm sorry, I can't assist with that request."
-```
+Identify and measure harms, configure the applicable safety controls in the
+service, and evaluate them for your use case. A Python dictionary alone does
+not activate content filters or prompt-injection protection. See
+[responsible generative AI practices](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/system-message)
+and current [content filtering guidance](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/content-filter).
 
 ## Best Practices
 
