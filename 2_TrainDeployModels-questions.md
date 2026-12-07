@@ -1,5 +1,7 @@
 # Train and Deploy Models: <br/> Sample Questions and Answers
 
+> **Historical study material:** Microsoft retired DP-100 on June 1, 2026. Questions and answers on this page may also describe retired services or outdated product behavior. See the [official DP-100 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-100) and [current AI-300 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300); their objectives differ.
+
 > **Note**
 >
 > The questions and answers provided in this study guide are for practice purposes only and are not official practice questions.
