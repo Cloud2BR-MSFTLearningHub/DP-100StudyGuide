@@ -5,8 +5,8 @@
 > **Note**
 >
 > The questions and answers provided in this study guide are for practice purposes only and are not official practice questions.
-> They are intended to help you prepare for the [DP-100 Microsoft certification exam](https://learn.microsoft.com/en-us/credentials/certifications/azure-data-scientist-associate/).
-> For additional preparation materials and the most up-to-date information, please refer to the [official Microsoft documentation](https://learn.microsoft.com/en-us/training/paths/train-deploy-models-azure-machine-learning/).
+> They were originally created for the retired DP-100 Microsoft certification exam.
+> For current product guidance, see the [Azure Machine Learning documentation](https://learn.microsoft.com/en-us/azure/machine-learning/).
 
 ## Topics Covered
 
