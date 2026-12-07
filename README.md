@@ -1,8 +1,10 @@
 # Study Guide: Designing and Implementing a Data Science Solution on Azure (DP-100)
 
+> **Retired exam:** Microsoft retired DP-100 on June 1, 2026. This repository is historical study material, not preparation for an active exam. See Microsoft's [DP-100 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-100) and [exam retirement information](https://learn.microsoft.com/en-us/credentials/support/retired-certification-exams). For a current related credential, review the [AI-300 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300); its objectives differ from DP-100.
+
 > **Note**
 >
-> The questions and answers provided in this study guide are for practice purposes only and are not official practice questions. They are intended to help you prepare for the [DP-100 Microsoft certification exam](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-100). For additional preparation materials and the most up-to-date information, please refer to the [official Microsoft documentation](https://learn.microsoft.com/en-us/credentials/certifications/azure-data-scientist/?practice-assessment-type=certification).
+> These questions and answers are unofficial historical practice material. Product capabilities and recommendations may have changed; check the linked Microsoft documentation before applying them.
 
 <details markdown="1">
 <summary><b>List of References </b> (Click to expand)</summary>
